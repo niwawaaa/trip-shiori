@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ソウルしおり">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>ソウル旅のしおり 11月</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=M+PLUS+1p:wght@400;700&display=swap">
+<style>
+/* Layout: 手帳のような1カラム。上に日付タブ、下に固定のセクション切替。左の時刻レールで1日を縦に読む */
+:root{
+  --bg:#f6f4f1; --card:#ffffff; --fg:#22252b; --sub:#6a6f78; --line:#e2ddd6;
+  --navy:#24365c; --pink:#c94f7c; --pink-soft:#fbe9f0; --gold:#b8862f; --ok:#2f7a52; --warn:#b5531f;
+  --f-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --f-body:"M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15171c; --card:#1e2128; --fg:#ebe8e3; --sub:#a2a7b0; --line:#323640;
+  --navy:#9db4e6; --pink:#ee8db0; --pink-soft:#3a2430; --gold:#dcb062; --ok:#7cc79e; --warn:#f0a070; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15171c; --card:#1e2128; --fg:#ebe8e3; --sub:#a2a7b0; --line:#323640;
+  --navy:#9db4e6; --pink:#ee8db0; --pink-soft:#3a2430; --gold:#dcb062; --ok:#7cc79e; --warn:#f0a070; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6;margin:0;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 24px}
+header h1{font-family:var(--f-head);font-size:24px;margin:0;color:var(--navy);text-wrap:balance}
+header p{margin:2px 0 0;color:var(--sub);font-size:13px}
+.weather{margin-top:12px;background:var(--pink-soft);border-radius:10px;padding:10px 12px;font-size:13.5px}
+h2{font-family:var(--f-head);font-size:19px;margin:22px 0 10px;color:var(--navy)}
+h3{font-family:var(--f-head);font-size:16px;margin:16px 0 6px}
+.sr{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+section,[data-panel]{display:none}
+#r-plan:checked~.wrap #plan,#r-kids:checked~.wrap #kids,#r-shop:checked~.wrap #shop,#r-sos:checked~.wrap #sos,#r-todo:checked~.wrap #todo{display:block}
+#r-d1:checked~.wrap [data-panel="d1"],#r-d2:checked~.wrap [data-panel="d2"],#r-d3:checked~.wrap [data-panel="d3"],#r-info:checked~.wrap [data-panel="info"]{display:block}
+#r-d1:checked~.wrap label[for="r-d1"],#r-d2:checked~.wrap label[for="r-d2"],#r-d3:checked~.wrap label[for="r-d3"],#r-info:checked~.wrap label[for="r-info"]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+#r-plan:checked~nav label[for="r-plan"],#r-kids:checked~nav label[for="r-kids"],#r-shop:checked~nav label[for="r-shop"],#r-sos:checked~nav label[for="r-sos"],#r-todo:checked~nav label[for="r-todo"]{color:var(--pink);font-weight:700}
+.sr:focus-visible~nav label,.sr:focus-visible~.wrap .day label{outline:none}
+.day{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:2px}
+.day label{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:52px}
+.tl li{position:relative;padding:0 0 14px 14px}
+.tl .t{position:absolute;left:-62px;width:52px;text-align:right;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;top:2px}
+.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--navy)}
+.tl li.main::before{background:var(--navy)}
+.tl li.kid::before{border-color:var(--pink);background:var(--pink)}
+.tl b{font-weight:700}
+.tl .d{font-size:13.5px;color:var(--sub)}
+.alt{margin-top:6px;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;font-size:13px}
+.pill{display:inline-block;font-size:11px;padding:0 7px;border-radius:999px;margin-left:6px;vertical-align:1px;border:1px solid currentColor}
+.p-ok{color:var(--ok)} .p-wait{color:var(--gold)} .p-kid{color:var(--pink)} .p-warn{color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card .n{font-weight:700}
+.card .k{color:var(--sub);font-size:12.5px;margin-left:4px}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.map{font-size:12.5px;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line);margin-left:6px;white-space:nowrap}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:400;white-space:nowrap}
+.tel{font-variant-numeric:tabular-nums;font-weight:700;user-select:all}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:0 0 auto}
+.chk label{flex:1;min-width:0}
+.chk input:checked + label{color:var(--sub);text-decoration:line-through}
+.chk .due{font-size:12px;color:var(--warn);margin-left:4px}
+.note{font-size:12.5px;color:var(--sub)}
+.big{font-size:22px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:5}
+nav.tabs label,nav.tabs a{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 9px;color:var(--sub);text-decoration:none;font-size:11px}
+nav.tabs label svg,nav.tabs a svg{width:22px;height:22px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){section{animation:fade .18s ease-out}@keyframes fade{from{opacity:.6}to{opacity:1}}}
+</style>
+
+</head>
+<body>
+<input type="radio" class="sr" name="sec" id="r-plan" checked><input type="radio" class="sr" name="sec" id="r-kids"><input type="radio" class="sr" name="sec" id="r-shop"><input type="radio" class="sr" name="sec" id="r-sos"><input type="radio" class="sr" name="sec" id="r-todo">
+<input type="radio" class="sr" name="day" id="r-d1" checked><input type="radio" class="sr" name="day" id="r-d2"><input type="radio" class="sr" name="day" id="r-d3"><input type="radio" class="sr" name="day" id="r-info">
+<div class="wrap" id="top">
+<header>
+  <h1>ソウル旅のしおり</h1>
+  <p>2026年11/28（土）〜11/30（月）｜家族3人｜11/27更新</p>
+  <div class="weather"><b>寒い週末</b>：11/29（日）の朝は −2℃前後、風で体感 −5℃。土曜は風が強い。月曜からまた暖かくなる予報。</div>
+</header>
+
+<!-- ===== 日程 ===== -->
+<section id="plan">
+<div class="day">
+  <label for="r-d1">11/28 土</label>
+  <label for="r-d2">11/29 日</label>
+  <label for="r-d3">11/30 月</label>
+  <label for="r-info">便・ホテル</label>
+</div>
+
+<div data-panel="d1">
+<h2>11/28（土）1日目</h2>
+<ul class="tl">
+  <li class="main"><span class="t">08:35</span><b>福岡 → 仁川 10:10</b>　アシアナ OZ131<div class="d">仁川は第2ターミナル</div></li>
+  <li><span class="t">11:00</span><b>市内へ</b><div class="d">間に合えば先にホテルへ寄って、フロントに荷物を預ける</div></li>
+  <li class="main"><span class="t">12:30</span><b>うなぎ｜チャンオシデ 南大門店</b><span class="pill p-ok">予約済み</span><a class="map" href="https://map.naver.com/p/search/%EC%9E%A5%EC%96%B4%EC%8B%9C%EB%8C%80%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%A0%90" target="_blank" rel="noopener">地図</a>
+    <div class="d">장어시대・中区 退渓路60（会賢駅2番出口 徒歩2分）。3名・ホール席。キャンセルは2日前までにコンシェルジュへ</div></li>
+  <li class="kid"><span class="t">14時台</span><b>南大門市場</b><span class="pill p-kid">子ども</span><a class="map" href="https://map.naver.com/p/search/%EB%B6%80%EB%A5%B4%EB%8E%85%20%EC%95%84%EB%8F%99%EB%B3%B5" target="_blank" rel="noopener">地図</a>
+    <div class="d">お店から歩いてすぐ。子ども服ビル「ブルデン」（부르뎅 아동복）は土曜 9:30〜17:00 → 16時までに</div></li>
+  <li><span class="t">14:30</span><b>ロッテ本店（ホテル直結）</b><div class="d">2F Alo／5F ウ・ヨンミ／7F コーロンスポーツ（ダウン・靴）。疲れたらすぐ部屋へ</div></li>
+  <li class="main"><span class="t">15:00</span><b>チェックイン・ひと休み</b></li>
+  <li><span class="t">16:00</span><b>明洞を少し</b><div class="d">ロウロー（南大門路78・1階）→ ムシンサ。明洞の店は23時まで開いてる</div></li>
+  <li class="main"><span class="t">17〜18時</span><b>カルグクス｜ジョジョカルグクス 市庁店</b><span class="pill p-ok">本命</span><a class="map" href="https://map.naver.com/p/search/%EC%A1%B0%EC%A1%B0%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%8B%9C%EC%B2%AD%EC%A0%90" target="_blank" rel="noopener">地図</a>
+    <div class="d">조조칼국수・中区 世宗大路11ギル27。予約不要・土曜 10:00〜21:30（L.O.21:00）。ホテルから歩ける</div>
+    <div class="alt"><b>豚の焼肉にする場合</b>：ドゥトゥム（두툼・ソウル駅）<a class="map" href="https://map.naver.com/p/search/%EB%91%90%ED%88%BC%20%EC%84%9C%EC%9A%B8%EC%97%AD" target="_blank" rel="noopener">地図</a><br>予約不可・土曜 15:30〜22:00、17時台に。ホテルからタクシー10分、食後はタクシーで新世界へ</div></li>
+  <li class="kid"><span class="t">食後</span><b>クリスマスのイルミネーション</b><span class="pill p-kid">子ども</span>
+    <div class="d">新世界百貨店 本店の外壁の映像（暗くなってから）→ 歩いてロッテ本店のツリー → ホテル。疲れたらロッテだけ</div></li>
+</ul>
+</div>
+
+<div data-panel="d2">
+<h2>11/29（日）2日目</h2>
+<ul class="tl">
+  <li><span class="t">朝</span><b>ホテルで朝食</b><div class="d">いちばん冷える朝。帽子・手袋を忘れずに</div></li>
+  <li><span class="t">10:00</span><b>無垢屋の順番待ち登録</b><div class="d">店頭登録は10:00〜、CatchTableの遠隔登録は12:00〜（店頭が先に埋まる）</div></li>
+  <li class="main"><span class="t">昼</span><b>参鶏湯｜無垢屋（安国）</b><span class="pill p-wait">当日順番待ち</span><a class="map" href="https://map.naver.com/p/search/%EB%AC%B4%EA%B5%AC%EC%98%A5" target="_blank" rel="noopener">地図</a>
+    <div class="d">무구옥・鍾路区 栗谷路1ギル7。11:00〜15:00（L.O.14:00）</div>
+    <div class="alt">混みすぎたら：高峰参鶏湯 明洞本店（고봉삼계탕・明洞7ギル21 2階）</div></li>
+  <li class="kid"><span class="t">前後</span><b>ソウル工芸博物館の子ども向け遊び場</b><span class="pill p-kid">子ども</span><a class="map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B3%B5%EC%98%88%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">地図</a>
+    <div class="d">서울공예박물관 공예놀이터。無垢屋から徒歩2〜3分。9歳以下と保護者、10:00〜18:00（1日4回）、公式サイトで7日前から予約</div></li>
+  <li class="kid"><span class="t">14:00</span><b>リリパット 清潭本店</b><span class="pill p-kid">子ども</span><a class="map" href="https://map.naver.com/p/search/%EB%A6%B4%EB%A6%AC%ED%8E%8F%20%EC%B2%AD%EB%8B%B4" target="_blank" rel="noopener">地図</a>
+    <div class="d">릴리펏・江南区 宣陵路820。メリーゴーランドのあるキッズカフェ＋イタリアン。日曜 10:30〜21:00。安国からタクシー30分</div></li>
+  <li><span class="t">17:00</span><b>現代百貨店 狎鴎亭本店のクリスマス</b>
+    <div class="d">正門前の13mツリーと館内「Christmas in New York City」（無料）。リリパットからタクシー5〜10分。授乳室あり</div></li>
+  <li class="main"><span class="t">18:30</span><b>韓牛｜碧帝カルビ 芳荑本店</b><span class="pill p-ok">予約済み</span><a class="map" href="https://map.naver.com/p/search/%EB%B2%BD%EC%A0%9C%EA%B0%88%EB%B9%84%20%EB%B0%A9%EC%9D%B4%EC%A0%90" target="_blank" rel="noopener">地図</a>
+    <div class="d">벽제갈비。3名・個室・前払い₩30,000。狎鴎亭からタクシー25〜30分。韓牛を少なめに頼んで分ける</div>
+    <div class="alt">近くの蚕室でクリスマスマーケット（ロッテワールドタワー横・屋外・入場無料）。混むので見るなら外から少し</div></li>
+</ul>
+</div>
+
+<div data-panel="d3">
+<h2>11/30（月）3日目</h2>
+<ul class="tl">
+  <li><span class="t">朝</span><b>ホテルで朝食 → チェックアウト</b><div class="d">チェックアウトは12:00まで</div></li>
+  <li><span class="t">10時前</span><b>仁川空港 第2ターミナルへ</b><div class="d">ホテルから車で1時間ほど。出国後のエリアに子どもの遊び場あり（場所は案内カウンターで）</div></li>
+  <li class="main"><span class="t">13:10</span><b>仁川 → 福岡 14:40</b>　アシアナ OZ134<div class="d">座席は予約どおり（チェックインで確認）</div></li>
+  <li><span class="t">帰国</span><b>税関</b><div class="d">Visit Japan Web のQRで通ると早い（紙の申告書でも可）</div></li>
+</ul>
+</div>
+
+<div data-panel="info">
+<h2>便・ホテル</h2>
+<div class="card"><div class="n">行き｜アシアナ OZ131</div><div>11/28（土）福岡 08:35 → 仁川 10:10（第2ターミナル）</div></div>
+<div class="card"><div class="n">帰り｜アシアナ OZ134</div><div>11/30（月）仁川 13:10（第2ターミナル）→ 福岡 14:40</div></div>
+<div class="card"><div class="n">ザ・グランド・ロッテ・ソウル</div><div>中区 乙支路30｜11/28〜30 2泊・朝食付き</div><div class="note">IN 15:00／OUT 12:00｜コンシェルジュ <span class="tel">02-759-7390</span></div></div>
+</div>
+</section>
+
+<!-- ===== 遊び場 ===== -->
+<section id="kids">
+<h2>子どもの遊び場</h2>
+<p class="note">行き先の近くで、子どもが楽しめるところ。予約が要るものに印。</p>
+<h3>11/28 ホテル・明洞・南大門</h3>
+<div class="card"><span class="n">南大門 ブルデン子ども服</span><span class="k">부르뎅 아동복</span><span class="pill p-warn">土曜17時まで</span><a class="map" href="https://map.naver.com/p/search/%EB%B6%80%EB%A5%B4%EB%8E%85%20%EC%95%84%EB%8F%99%EB%B3%B5" target="_blank" rel="noopener">地図</a><ul><li>南大門市場8ギル14。土曜 9:30〜17:00、日曜休み</li><li>卸売だけの店もある</li></ul></div>
+<div class="card"><span class="n">ロッテ本店・新世界本店のクリスマス</span><ul><li>ロッテ：ホテル直結。外壁の電球とハートのツリー</li><li>新世界：外壁の大きなスクリーンの映像。暗くなる17時ごろから。徒歩7分</li></ul></div>
+<div class="card"><span class="n">ソウル型キッズカフェ 中区 中林洞店</span><span class="pill p-warn">要予約</span><ul><li>区営の室内キッズカフェ。土曜 9:10〜18:00・1,000ウォン</li><li>予約サイトが住民向けで、旅行者はたぶん取れない</li></ul></div>
+<h3>11/29 安国・江南・芳荑</h3>
+<div class="card"><span class="n">ソウル工芸博物館 工芸遊び場</span><span class="k">서울공예박물관</span><span class="pill p-warn">7日前から予約</span><a class="map" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EA%B3%B5%EC%98%88%EB%B0%95%EB%AC%BC%EA%B4%80" target="_blank" rel="noopener">地図</a><ul><li>無垢屋から徒歩2〜3分。9歳以下と保護者、火〜日 10:00〜18:00</li><li>料金は未確認（無料の可能性が高い）</li></ul></div>
+<div class="card"><span class="n">国立民俗博物館 子ども博物館</span><span class="pill p-warn">予約制</span><ul><li>景福宮の中。無垢屋から歩いて10分。当日枠は期待しにくい</li></ul></div>
+<div class="card"><span class="n">リリパット 清潭本店</span><span class="pill p-ok">予定</span><ul><li>室内メリーゴーランドのキッズカフェ</li></ul></div>
+<div class="card"><span class="n">ロッテタウン クリスマスマーケット</span><ul><li>蚕室ロッテワールドタワー横の屋外。入場無料、2階建てのメリーゴーランド</li><li>週末はとても混む。碧帝からタクシー10分</li></ul></div>
+<h3>11/30 空港</h3>
+<div class="card"><span class="n">仁川空港 第2ターミナル キッズゾーン</span><ul><li>出国後のエリアに複数。場所は案内カウンターで聞く。ベビーカーの無料貸出あり</li></ul></div>
+</section>
+
+<!-- ===== 買い物 ===== -->
+<section id="shop">
+<h2>買い物メモ</h2>
+<p class="note">値段は参考。今シーズンの値段は店で確認。</p>
+<div class="card"><span class="n">ロッテ本店（ホテル直結）</span><ul><li>2F Alo</li><li>5F ウ・ヨンミ（バッグ5.5〜15万円。見るだけ）</li><li>7F コーロンスポーツ（ダウン・スニーカー）</li><li>9F キネティックグラウンド（韓国ブランド）</li></ul></div>
+<div class="card"><span class="n">新世界本店</span><ul><li>6F ウ・ヨンミ／5F コーロンスポーツ</li></ul></div>
+<div class="card"><span class="n">明洞（歩いて）</span><ul>
+<li><b>ロウロー</b> 明洞店（南大門路78・1階）：STRING SLING（斜めがけ）、Stringのリュック 99,000W</li>
+<li><b>ムシンサ スタンダード</b>：ナイロンのスリング 49,900W、ダウン10〜25万W</li>
+<li><b>ムシンサ ストア明洞</b>（明洞キル13）：地下1階がバッグと帽子、スニーカー売り場あり。11〜23時</li>
+<li>コーロンスポーツ・ディスカバリー・カバーナットの旗艦店</li></ul></div>
+<div class="card"><span class="n">欲しいもの</span><ul><li>GENTLE MONSTER「BREEZEBE 01」（帰りの空港免税店でも）</li><li>黒レザーのクロスボディ／ロウローの黒</li></ul></div>
+</section>
+
+<!-- ===== もしも ===== -->
+<section id="sos">
+<h2>もしもの時</h2>
+<div class="card">
+  <div class="n">救急車 <span class="tel big">119</span></div>
+  <div class="note">無料。日本語は未確認 → 1330に3者通話でつないでもらう</div>
+  <div class="n" style="margin-top:8px">観光通訳 <span class="tel big">1330</span>　日本語は「3」</div>
+  <div class="note">日本の携帯からは +82-2-1330</div>
+  <div class="n" style="margin-top:8px">日本大使館 領事部 <span class="tel">+82-2-739-7400</span></div>
+  <div class="note">代表 +82-2-2170-5200。時間外は日本語の緊急対応へ転送</div>
+</div>
+<h3>週末は通訳窓口がお休み。大学病院の24時間救急室へ</h3>
+<p class="note">ソウルは救急で断られることが多い。行く前に電話で受け入れ確認するか、119に病院を選んでもらう。</p>
+<div class="tbl"><table>
+<tr><th>いる場所</th><th>病院</th><th>移動</th></tr>
+<tr><td>ホテル周辺</td><td><b>ソウル大学病院</b>（大学路）<br><span class="note">代表 <span class="tel">1588-5700</span>。母子・小児の救急に強い</span></td><td>タクシー10〜15分</td></tr>
+<tr><td>ホテル周辺</td><td><b>セブランス病院</b>（新村）<br><span class="note">日本語通訳あり（平日）。国際 <span class="tel">02-2228-5800</span></span></td><td>15〜20分</td></tr>
+<tr><td>狎鴎亭・清潭</td><td><b>サムスンソウル病院</b><br><span class="note">国際 <span class="tel">02-3410-0200</span>（平日）</span></td><td>15〜20分</td></tr>
+<tr><td>芳荑・蚕室</td><td><b>ソウル峨山病院</b><br><span class="note">国際 <span class="tel">02-3010-5001</span>（平日）。小児救急あり</span></td><td>約10分</td></tr>
+</table></div>
+<h3>119か、タクシーか</h3>
+<ul class="note" style="font-size:14px;color:var(--fg)">
+<li><b>119</b>：意識がおかしい、出血が多い、強い腹痛、破水、子どもの呼吸が苦しい・けいれん</li>
+<li><b>それ以外</b>：1330で通訳 → 救急室に電話 → タクシーで直行</li>
+<li>持っていく：パスポート、母子手帳、クレジットカード（全額先払い）、保険の連絡先</li>
+<li>領収書と「診療内容明細書」をもらう（日本の健康保険の海外療養費に使う）</li>
+</ul>
+</section>
+
+<!-- ===== やること ===== -->
+<section id="todo">
+<h2>出発前にやること</h2>
+<p class="note">チェックはこの端末にだけ残る。</p>
+<ul class="chk" data-list="todo">
+  <li><input type="checkbox" id="t1"><label for="t1">入国申告（e-Arrival Card）3人分<span class="due">11/27夜</span><br><span class="note">e-arrivalcard.go.kr（無料）。お金を取るサイトは偽物</span></label></li>
+  <li><input type="checkbox" id="t2"><label for="t2">パスポートの写しを3人分そろえる</label></li>
+  <li><input type="checkbox" id="t3"><label for="t3">碧帝カルビ：行くなら何もしない<span class="due">キャンセル期限 11/27 23:59</span></label></li>
+  <li><input type="checkbox" id="t4"><label for="t4">アシアナのオンラインチェックイン<br><span class="note">出発48時間前〜1時間前。使えなければ空港で</span></label></li>
+  <li><input type="checkbox" id="t5"><label for="t5">海外旅行保険の条件と24時間デスクの番号</label></li>
+  <li><input type="checkbox" id="t6"><label for="t6">スマホの通信（ローミング or eSIM）</label></li>
+  <li><input type="checkbox" id="t7"><label for="t7">大使館の安全マニュアルPDFをスマホに保存<br><span class="note">日本語が通じる病院の一覧つき</span></label></li>
+  <li><input type="checkbox" id="t8"><label for="t8">帰国前に Visit Japan Web で税関申告<span class="due">11/30</span></label></li>
+</ul>
+<h2>持ち物</h2>
+<h3>お風呂・洗面</h3>
+<ul class="chk">
+  <li><input type="checkbox" id="m1"><label for="m1">シャンプー</label></li>
+  <li><input type="checkbox" id="m2"><label for="m2">コンディショナー</label></li>
+  <li><input type="checkbox" id="m3"><label for="m3">ボディソープ</label></li>
+  <li><input type="checkbox" id="m4"><label for="m4">洗顔</label></li>
+  <li><input type="checkbox" id="m5"><label for="m5">メイク落とし</label></li>
+</ul>
+<h3>寒さ対策</h3>
+<ul class="chk">
+  <li><input type="checkbox" id="c1"><label for="c1">ダウン 3人分</label></li>
+  <li><input type="checkbox" id="c2"><label for="c2">あたたかいインナー（妊娠中は締めつけないもの）</label></li>
+  <li><input type="checkbox" id="c3"><label for="c3">手袋・マフラー・ニット帽 3人分</label></li>
+  <li><input type="checkbox" id="c4"><label for="c4">カイロ</label></li>
+  <li><input type="checkbox" id="c5"><label for="c5">子どもの耳まで隠れる帽子・ベビーカー用ブランケット</label></li>
+  <li><input type="checkbox" id="c6"><label for="c6">リップ・保湿クリーム</label></li>
+</ul>
+<h3>妊娠中の家族</h3>
+<ul class="chk">
+  <li><input type="checkbox" id="s1"><label for="s1">母子手帳・健康保険証</label></li>
+  <li><input type="checkbox" id="s2"><label for="s2">妊娠週数・血液型・既往歴を英語で1枚</label></li>
+  <li><input type="checkbox" id="s3"><label for="s3">普段の薬・弾性ストッキング</label></li>
+</ul>
+<h3>子ども</h3>
+<ul class="chk">
+  <li><input type="checkbox" id="e1"><label for="e1">着替え多め</label></li>
+  <li><input type="checkbox" id="e2"><label for="e2">解熱剤・整腸剤・絆創膏</label></li>
+  <li><input type="checkbox" id="e3"><label for="e3">ぬいぐるみ・絵本</label></li>
+  <li><input type="checkbox" id="e4"><label for="e4">機内のおやつ（子どもの機内食は頼めなかった）</label></li>
+  <li><input type="checkbox" id="e5"><label for="e5">軽量ベビーカー</label></li>
+</ul>
+<h3>家族共通</h3>
+<ul class="chk">
+  <li><input type="checkbox" id="f1"><label for="f1">パスポート 3人分</label></li>
+  <li><input type="checkbox" id="f2"><label for="f2">T-money・ウォン少し</label></li>
+  <li><input type="checkbox" id="f3"><label for="f3">変換プラグ（Cタイプ）・モバイルバッテリー</label></li>
+  <li><input type="checkbox" id="f4"><label for="f4">買い物用の折りたたみバッグ</label></li>
+</ul>
+</section>
+</div>
+
+<nav class="tabs" aria-label="しおりの章">
+  <label for="r-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>日程</label>
+  <label for="r-kids"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>遊び場</label>
+  <label for="r-shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>買い物</label>
+  <label for="r-sos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>もしも</label>
+  <label for="r-todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4 10-10"/></svg>やること</label>
+  <a href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 14l6-6 6 6"/></svg>上へ</a>
+</nav>
+
+<script>
+(function(){
+  var KEY='seoul-2026-11-shiori';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+  var st=load(); st.chk=st.chk||{};
+  function check(id){var el=document.getElementById(id); if(el) el.checked=true}
+  var t=new Date(), md=(t.getMonth()+1)+'/'+t.getDate();
+  var auto={'11/28':'r-d1','11/29':'r-d2','11/30':'r-d3'}[md];
+  check(auto||st.day||'r-d1');
+  if(st.sec) check(st.sec);
+  document.querySelectorAll('input[name=sec]').forEach(function(r){r.addEventListener('change',function(){st.sec=r.id;save(st);window.scrollTo(0,0)})});
+  document.querySelectorAll('input[name=day]').forEach(function(r){r.addEventListener('change',function(){st.day=r.id;save(st)})});
+  document.querySelectorAll('.chk input[type=checkbox]').forEach(function(c){
+    c.checked=!!st.chk[c.id];
+    c.addEventListener('change',function(){st.chk[c.id]=c.checked;save(st)});
+  });
+})();
+</script>
+
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
