@@ -1,5 +1,5 @@
 // ソウルしおり Service Worker（ネット優先・オフライン時はキャッシュ）
-const CACHE = 'shiori-v5';
+const CACHE = 'shiori-v6';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
